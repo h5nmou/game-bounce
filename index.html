@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bouncemasters Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- UI Overlays -->
+        <div id="start-screen" class="screen active">
+            <h1>Bouncemasters</h1>
+            
+            <div class="user-section">
+                <input type="text" id="username-input" placeholder="Enter Pilot Name" maxlength="12" list="previous-users">
+                <datalist id="previous-users"></datalist>
+            </div>
+
+            <!-- Currency Header -->
+            <div class="currency-board">
+                <div class="paws">🐾 <span id="start-coins-val">0</span></div>
+                <div class="gems">💎 <span id="start-gems-val">0</span></div>
+            </div>
+
+            <button id="start-btn">TAP TO START</button>
+            
+            <div class="shop-panel">
+                <h3>Upgrades</h3>
+                <div class="upgrades-grid">
+                    <button class="upgrade-btn" data-type="power">
+                        <span class="up-title">Power</span>
+                        <span class="up-level">Lv. <span id="lvl-power">1</span></span>
+                        <span class="up-cost">🐾 <span id="cost-power">50</span></span>
+                    </button>
+                    <button class="upgrade-btn" data-type="speed">
+                        <span class="up-title">Speed</span>
+                        <span class="up-level">Lv. <span id="lvl-speed">1</span></span>
+                        <span class="up-cost">🐾 <span id="cost-speed">50</span></span>
+                    </button>
+                    <button class="upgrade-btn" data-type="friction">
+                        <span class="up-title">Friction</span>
+                        <span class="up-level">Lv. <span id="lvl-friction">1</span></span>
+                        <span class="up-cost">🐾 <span id="cost-friction">50</span></span>
+                    </button>
+                    <button class="upgrade-btn" data-type="bounce">
+                        <span class="up-title">Bounce</span>
+                        <span class="up-level">Lv. <span id="lvl-bounce">1</span></span>
+                        <span class="up-cost">🐾 <span id="cost-bounce">50</span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="hud" class="screen">
+            <div class="hud-top">
+                <div class="record-gauge-wrapper">
+                    <div class="record-gauge-icon">🏆<span class="gem">💎</span></div>
+                    <div class="record-gauge-track">
+                        <div class="record-gauge-fill" id="gauge-fill"></div>
+                        <div class="record-tooltip-best" id="tooltip-best"><span class="crown-icon">👑</span> <span id="best-val">0</span></div>
+                        <div class="record-tooltip-current" id="tooltip-current"><span id="distance-val">0</span></div>
+                    </div>
+                </div>
+                <div class="currency-board-small">
+                    <span class="paws">🐾 <span id="coins-val">0</span></span> | 
+                    <span class="gems">💎 <span id="gems-val">0</span></span>
+                </div>
+            </div>
+            <div id="hit-instruction" class="instruction">TAP TO DROP</div>
+        </div>
+
+        <div id="game-over-screen" class="screen">
+            <h2>Flight Finished!</h2>
+            <div class="stats">
+                <p>Distance: <span id="final-distance">0</span> ft</p>
+                <div class="earnings-box">
+                    <p>Earnings:</p>
+                    <p>🐾 +<span id="earned-coins">0</span></p>
+                    <p>💎 +<span id="earned-gems">0</span></p>
+                </div>
+            </div>
+            
+            <button id="restart-btn" class="big-btn">Play Again</button>
+            <button id="home-btn" class="alt-btn">Shop / Change Pilot</button>
+
+            <!-- Leaderboard summary at game over -->
+            <div class="leaderboard-panel small-leaderboard">
+                <h4>Top Pilots</h4>
+                <ul id="leaderboard-list-end"></ul>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
