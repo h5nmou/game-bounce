@@ -372,48 +372,6 @@ class Penguin {
         ctx.save();
         ctx.translate(this.x, this.y);
 
-        let isCapybara = (this.x / 10) > 10000;
-        if (isCapybara) {
-            if (gameState === STATE.GAMEOVER) {
-                let danceBounce = Math.abs(Math.sin(this.danceTime * 0.2)) * -20;
-                let danceTilt = Math.sin(this.danceTime * 0.1) * 0.3;
-                let armFlap = Math.sin(this.danceTime * 0.4) * 0.5;
-                ctx.translate(0, danceBounce);
-                ctx.rotate(danceTilt);
-                ctx.fillStyle = '#9c6644'; ctx.beginPath(); ctx.roundRect(-25, -30, 50, 60, 20); ctx.fill();
-                ctx.fillStyle = '#b07d62'; ctx.beginPath(); ctx.arc(0, 10, 18, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#5c3a21'; ctx.beginPath(); ctx.arc(-20, -25, 8, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(20, -25, 8, 0, Math.PI*2); ctx.fill();
-                ctx.fillStyle = '#7a4e32'; ctx.beginPath(); ctx.ellipse(0, -5, 15, 10, 0, 0, Math.PI*2); ctx.fill();
-                ctx.fillStyle = '#1c120c'; ctx.beginPath(); ctx.ellipse(-5, -8, 3, 4, 0, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.ellipse(5, -8, 3, 4, 0, 0, Math.PI*2); ctx.fill();
-                ctx.save(); ctx.translate(-25, 0); ctx.rotate(-armFlap - 0.5); ctx.fillStyle = '#6b462c'; ctx.beginPath(); ctx.ellipse(0, 10, 6, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-                ctx.save(); ctx.translate(25, 0); ctx.rotate(armFlap + 0.5); ctx.fillStyle = '#4a301f'; ctx.beginPath(); ctx.ellipse(0, 10, 6, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-                let footTap = (this.danceTime % 20 < 10) ? 0 : -10;
-                ctx.fillStyle = '#5c3a21'; ctx.beginPath(); ctx.ellipse(-10, 30 + footTap, 10, 5, 0, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.ellipse(12, 30, 10, 5, 0, 0, Math.PI*2); ctx.fill();
-                ctx.strokeStyle = '#1c120c'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(-12, -15, 5, Math.PI*1.1, Math.PI*1.9); ctx.stroke(); ctx.beginPath(); ctx.arc(12, -15, 5, Math.PI*1.1, Math.PI*1.9); ctx.stroke();
-            } else {
-                ctx.save();
-                ctx.rotate(this.angle);
-                if (this.isHit) {
-                    ctx.fillStyle = '#6b462c'; ctx.beginPath(); ctx.ellipse(-20, 8, 8, 4, 0, 0, Math.PI*2); ctx.fill();
-                    ctx.fillStyle = '#9c6644'; ctx.beginPath(); ctx.roundRect(-25, -18, 50, 36, 18); ctx.fill();
-                    ctx.fillStyle = '#5c3a21'; ctx.beginPath(); ctx.arc(-2, -18, 6, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(10, -18, 6, 0, Math.PI*2); ctx.fill();
-                    ctx.fillStyle = '#7a4e32'; ctx.beginPath(); ctx.ellipse(25, -5, 12, 10, 0, 0, Math.PI*2); ctx.fill();
-                    ctx.fillStyle = '#1c120c'; ctx.beginPath(); ctx.ellipse(32, -8, 4, 3, 0, 0, Math.PI*2); ctx.fill();
-                    ctx.strokeStyle = '#1c120c'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(15, -12); ctx.lineTo(22, -12); ctx.stroke();
-                    ctx.fillStyle = '#4a301f'; ctx.beginPath(); ctx.ellipse(0, 15, 10, 5, 0.2, 0, Math.PI*2); ctx.fill();
-                } else {
-                    ctx.fillStyle = '#9c6644'; ctx.beginPath(); ctx.roundRect(-25, -30, 50, 60, 20); ctx.fill();
-                }
-                ctx.restore();
-            }
-            if (this.isSlamming) {
-                ctx.fillStyle = 'rgba(255,255,255,0.7)';
-                ctx.beginPath(); ctx.moveTo(0, -this.height); ctx.lineTo(15, -this.height * 2.5); ctx.lineTo(-15, -this.height * 2.5); ctx.fill();
-            }
-            ctx.restore();
-            return;
-        }
-
         if (gameState === STATE.GAMEOVER) {
             // --- DANCING POSE ---
             let danceBounce = Math.abs(Math.sin(this.danceTime * 0.2)) * -20;
@@ -875,19 +833,72 @@ class Element {
             ctx.textBaseline = 'middle';
             ctx.fillText(this.icon, 0, 1);
         } else if (this.type === 'seal') {
-            let isDesert = (this.x / 10) > 5000;
-            if (isDesert) {
+            let distanceVal = (this.x / 10);
+            let isDesert = distanceVal > 5000 && distanceVal <= 10000;
+            let isCapyZone = distanceVal > 10000;
+
+            if (isCapyZone) {
+                // Draw Capybara
+                ctx.save();
+                ctx.translate(0, 65);
+                
+                // Body
+                ctx.fillStyle = '#9c6644';
+                ctx.beginPath(); ctx.ellipse(0, 0, 70, 45, 0, 0, Math.PI*2); ctx.fill();
+                
+                // Lighter belly
+                ctx.fillStyle = '#b07d62';
+                ctx.beginPath(); ctx.ellipse(0, 10, 50, 30, 0, 0, Math.PI*2); ctx.fill();
+
+                // Head
+                ctx.save();
+                if (this.isHit) { ctx.translate(5, -10); }
+                ctx.fillStyle = '#9c6644';
+                ctx.beginPath(); ctx.roundRect(40, -45, 45, 40, 10); ctx.fill();
+                
+                // Ears
+                ctx.fillStyle = '#5c3a21';
+                ctx.beginPath(); ctx.arc(45, -45, 8, 0, Math.PI*2); ctx.fill();
+                
+                // Snout
+                ctx.fillStyle = '#7a4e32';
+                ctx.beginPath(); ctx.ellipse(75, -25, 15, 12, 0, 0, Math.PI*2); ctx.fill();
+                
+                // Eyes & Nose
+                ctx.fillStyle = '#1c120c';
+                ctx.beginPath(); ctx.arc(55, -35, 3, 0, Math.PI*2); ctx.fill();
+                ctx.beginPath(); ctx.ellipse(82, -28, 4, 3, 0, 0, Math.PI*2); ctx.fill();
+                
+                if (this.isHit) {
+                    // Shocked face
+                    ctx.strokeStyle = '#1c120c'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.arc(70, -20, 5, 0, Math.PI*2); ctx.stroke();
+                } else {
+                    // Chill face
+                    ctx.strokeStyle = '#1c120c'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(65, -20); ctx.lineTo(80, -20); ctx.stroke();
+                }
+                ctx.restore();
+                ctx.restore();
+            } else if (isDesert) {
                 // Draw Desert Camel
                 ctx.save();
                 ctx.translate(0, 60); // Sink into sand
                 
+                // Set Stroke Style for better visibility
+                ctx.strokeStyle = '#5c3a21'; 
+                ctx.lineWidth = 3;
+
                 // Body
-                ctx.fillStyle = '#d4a373';
+                ctx.fillStyle = '#bc6c25'; // Darker, more saturated camel color
                 ctx.beginPath(); ctx.ellipse(0, 0, 90, 45, 0, 0, Math.PI*2); ctx.fill();
+                ctx.stroke();
                 
                 // Humps
                 ctx.beginPath(); ctx.arc(-30, -30, 35, Math.PI, 0); ctx.fill();
+                ctx.stroke();
                 ctx.beginPath(); ctx.arc(30, -30, 35, Math.PI, 0); ctx.fill();
+                ctx.stroke();
                 
                 // Neck & Head
                 ctx.save();
@@ -897,9 +908,11 @@ class Element {
                 ctx.beginPath();
                 ctx.moveTo(-70, 20); ctx.lineTo(-110, -45); ctx.lineTo(-80, -55); ctx.lineTo(-40, 0);
                 ctx.fill();
+                ctx.stroke();
                 
                 // Head
                 ctx.beginPath(); ctx.ellipse(-100, -50, 25, 18, -0.2, 0, Math.PI*2); ctx.fill();
+                ctx.stroke();
                 
                 if (this.isHit) {
                     // Shocked Eyes
